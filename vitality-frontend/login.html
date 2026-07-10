@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>VITALITY - Login</title>
+    <link rel="stylesheet" href="css/styles-global.css">
+    <style>
+        body { justify-content: center; align-items: center; height: 100vh; }
+        .login-card { width: 350px; }
+    </style>
+</head>
+<body>
+    <div class="card login-card">
+        <h2>💚 Login VITALITY</h2>
+        <p>Email:</p>
+        <input type="text" id="input_email" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+        <p>Senha:</p>
+        <input type="password" id="input_senha" style="width: 100%; padding: 8px; margin-bottom: 20px;">
+        <button class="acao" style="width: 100%;" onclick="fazer_login()">Entrar</button>
+        <p id="msg_login"></p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
