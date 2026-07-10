@@ -1,0 +1,41 @@
+# Variáveis de ambiente
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Bancos locais
+*.db
+*.sqlite
+*.sqlite3
+backend_data/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Cobertura
+.coverage
+htmlcov/
+coverage/
