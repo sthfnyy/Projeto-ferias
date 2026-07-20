@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
   --color-vitality-bg: #0b0e0c;
@@ -16,7 +16,7 @@
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
-    'Segoe UI',
+    "Segoe UI",
     sans-serif;
   color: var(--color-vitality-text);
   background: var(--color-vitality-bg);

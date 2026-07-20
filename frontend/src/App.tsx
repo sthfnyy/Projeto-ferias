@@ -1,3 +1,5 @@
+import { HealthStatus } from "./components/HealthStatus";
+
 function App() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-vitality-bg px-6 py-12 text-vitality-text">
@@ -15,28 +17,34 @@ function App() {
           O VITALITY começou.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-vitality-muted sm:text-lg">
-          A interface React, TypeScript e Tailwind está configurada. Em breve, este espaço
-          receberá os fluxos de cadastro, acompanhamento corporal e planejamento
-          alimentar.
+          A interface React, TypeScript e Tailwind está configurada. Em breve,
+          este espaço receberá os fluxos de cadastro, acompanhamento corporal e
+          planejamento alimentar.
         </p>
         <dl className="mt-10 grid gap-3 sm:grid-cols-3">
           {[
-            ['01', 'React + TypeScript'],
-            ['02', 'Tailwind CSS'],
-            ['03', 'Qualidade automática'],
+            ["01", "React + TypeScript"],
+            ["02", "Tailwind CSS"],
+            ["03", "Qualidade automática"],
           ].map(([number, label]) => (
             <div
               key={number}
               className="rounded-2xl border border-vitality-border bg-vitality-bg/50 p-4"
             >
-              <dt className="text-xs font-bold text-vitality-green">{number}</dt>
+              <dt className="text-xs font-bold text-vitality-green">
+                {number}
+              </dt>
               <dd className="mt-2 text-sm font-medium">{label}</dd>
             </div>
           ))}
         </dl>
+
+        <div className="mt-8 border-t border-vitality-border pt-6">
+          <HealthStatus />
+        </div>
       </section>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
