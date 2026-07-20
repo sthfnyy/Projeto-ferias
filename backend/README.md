@@ -1,103 +1,83 @@
-# Backend — VITALITY
+## Banco de dados
 
-API responsável pela autenticação, regras de negócio e persistência de dados do VITALITY.
+O PostgreSQL é executado com Docker Compose.
 
-## Tecnologias
-
-- Python 3.13;
-- FastAPI;
-- Pydantic Settings;
-- Uvicorn;
-- Pytest;
-- Ruff.
-
-## Requisitos
-
-- Python 3.13 ou superior;
-- pip.
-
-## Criar o ambiente virtual
-
-No PowerShell:
+Na raiz do projeto:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+docker compose up -d postgres
 ```
 
-## Instalar as dependências
+Verificar o estado:
 
 ```powershell
-python -m pip install -e ".[dev]"
+docker compose ps
 ```
 
-## Executar a API
+Parar o container sem remover os dados:
 
 ```powershell
-python -m uvicorn app.main:app --reload
+docker compose stop postgres
 ```
 
-A API ficará disponível em:
-
-```text
-http://localhost:8000
-```
-
-## Endpoints iniciais
-
-| Método | Endpoint | Descrição |
-|---|---|---|
-| GET | `/health` | Verifica a disponibilidade da API |
-| GET | `/docs` | Documentação interativa Swagger |
-| GET | `/redoc` | Documentação alternativa ReDoc |
-
-## Qualidade do código
-
-Analisar o código:
+Iniciar novamente:
 
 ```powershell
-python -m ruff check app tests
+docker compose start postgres
 ```
 
-Corrigir problemas permitidos automaticamente:
+Parar e remover o container, preservando o volume:
 
 ```powershell
-python -m ruff check app tests --fix
+docker compose down
 ```
 
-Formatar:
+> O comando `docker compose down -v` também remove o volume e apaga os dados. Deve ser usado apenas quando a perda dos dados for intencional.
+
+## Migrations
+
+Consultar a migration atual:
 
 ```powershell
-python -m ruff format app tests
+python -m alembic current
 ```
 
-## Testes
+Aplicar todas as migrations pendentes:
 
 ```powershell
-python -m pytest
+python -m alembic upgrade head
 ```
 
-## Estrutura
-
-```text
-app/
-├── api/            # Endpoints e dependências
-├── core/           # Configurações, banco e segurança
-├── models/         # Modelos do banco
-├── repositories/   # Consultas ao banco
-├── schemas/        # Validação de entrada e saída
-├── services/       # Regras de negócio
-└── main.py         # Criação da aplicação
-
-tests/              # Testes automatizados
-```
-
-## Variáveis de ambiente
-
-Copie o arquivo de exemplo:
+Consultar o histórico:
 
 ```powershell
-Copy-Item .env.example .env
+python -m alembic history
 ```
 
-O arquivo `.env` é local e não deve ser enviado ao repositório.
+Desfazer a última migration:
+
+```powershell
+python -m alembic downgrade -1
+```
+
+Criar uma nova migration manual:
+
+```powershell
+python -m alembic revision -m "descricao da alteracao"
+```
+
+Quando os modelos existirem, poderão ser geradas migrations com comparação automática:
+
+```powershell
+python -m alembic revision --autogenerate -m "descricao da alteracao"
+```
+
+Toda migration gerada automaticamente deverá ser revisada antes de ser aplicada.
+
+## Teste de integração
+
+O teste de conexão exige que o PostgreSQL esteja em execução:
+
+```powershell
+python -m pytest tests/test_database.py
+```
