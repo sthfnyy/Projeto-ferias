@@ -104,4 +104,55 @@ describe("RegisterForm", () => {
     termsAccepted: true,
   });
 });
+test("exibe o erro quando o e-mail já está cadastrado", async () => {
+  const user = userEvent.setup();
+
+  mockedRegisterUser.mockRejectedValueOnce({
+    isAxiosError: true,
+    response: {
+      status: 409,
+      data: {
+        detail: "Já existe uma conta cadastrada com este e-mail.",
+      },
+    },
+  });
+
+  render(<RegisterForm />);
+
+  await user.type(
+    screen.getByLabelText("Nome"),
+    "Sthefany Teste",
+  );
+
+  await user.type(
+    screen.getByLabelText("E-mail"),
+    "sthefany@example.com",
+  );
+
+  await user.type(
+    screen.getByLabelText("Senha"),
+    "Vitality123",
+  );
+
+  await user.type(
+    screen.getByLabelText("Confirmar senha"),
+    "Vitality123",
+  );
+
+  await user.click(screen.getByRole("checkbox"));
+
+  await user.click(
+    screen.getByRole("button", { name: "Criar conta" }),
+  );
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Já existe uma conta cadastrada com este e-mail.",
+  );
+
+  expect(mockedRegisterUser).toHaveBeenCalledOnce();
+
+  expect(
+    screen.queryByText(/Conta criada com sucesso/i),
+  ).not.toBeInTheDocument();
+});
 });
