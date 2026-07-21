@@ -155,4 +155,45 @@ test("exibe o erro quando o e-mail já está cadastrado", async () => {
     screen.queryByText(/Conta criada com sucesso/i),
   ).not.toBeInTheDocument();
 });
+test("exibe uma mensagem para erros inesperados", async () => {
+  const user = userEvent.setup();
+
+  mockedRegisterUser.mockRejectedValueOnce(
+    new Error("Falha de conexão"),
+  );
+
+  render(<RegisterForm />);
+
+  await user.type(
+    screen.getByLabelText("Nome"),
+    "Sthefany Teste",
+  );
+  await user.type(
+    screen.getByLabelText("E-mail"),
+    "sthefany@example.com",
+  );
+  await user.type(
+    screen.getByLabelText("Senha"),
+    "Vitality123",
+  );
+  await user.type(
+    screen.getByLabelText("Confirmar senha"),
+    "Vitality123",
+  );
+  await user.click(screen.getByRole("checkbox"));
+
+  await user.click(
+    screen.getByRole("button", { name: "Criar conta" }),
+  );
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Ocorreu um erro inesperado. Tente novamente.",
+  );
+
+  expect(mockedRegisterUser).toHaveBeenCalledOnce();
+
+  expect(
+    screen.queryByText(/Conta criada com sucesso/i),
+  ).not.toBeInTheDocument();
+});
 });
