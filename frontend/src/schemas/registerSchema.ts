@@ -11,7 +11,7 @@ export const registerSchema = z
     email: z
       .string()
       .trim()
-      .email("Informe um endereço de e-mail valido."),
+      .email("Informe um endereço de e-mail válido."),
 
     password: z
       .string()
